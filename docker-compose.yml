@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: uplift-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: uplift
+      POSTGRES_USER: uplift_user
+      POSTGRES_PASSWORD: uplift_local_dev
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - uplift_pgdata:/var/lib/postgresql/data
+
+volumes:
+  uplift_pgdata:
