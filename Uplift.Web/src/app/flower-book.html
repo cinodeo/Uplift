@@ -1,0 +1,53 @@
+<h2>My flowers · {{ collected() }} collected</h2>
+<p>
+  Your first payment starts one flower per debt. Its petals open as the estimated share paid grows.
+  Confirm settlement to collect the flower. Select a growing flower to read its note or a collected
+  flower to replay its bloom.
+</p>
+<div class="book">
+  @for (flower of flowers(); track flower.debtId) {
+    @let note = notes[flower.species];
+    <ng-template #card>
+      <app-flower-art [data]="flower" />
+      <span class="stage">
+        @if (flower.settled) {
+          Full bloom
+        } @else if (flower.paidPercent == null) {
+          Balance unknown
+        } @else {
+          Est. {{ flower.paidPercent }}% paid{{
+            flower.paidPercent === 100 ? ' · Awaiting confirmation' : ''
+          }}
+        }
+      </span>
+      <strong>{{ note.name }}</strong>
+      <span>{{ flower.creditorName }} · {{ flower.date | date: 'MMM d, y' }}</span>
+    </ng-template>
+    @if (flower.settled) {
+      <button class="bloomed" aria-haspopup="dialog" (click)="replay.emit(flower)">
+        <ng-container [ngTemplateOutlet]="card" />
+        <b>Replay bloom</b>
+      </button>
+    } @else {
+      <details>
+        <summary>
+          <ng-container [ngTemplateOutlet]="card" />
+          <b class="closed">Reveal note</b><b class="opened">Close note</b>
+        </summary>
+        <p>{{ note.message }}</p>
+        <small
+          >{{ note.fact }}
+          <a
+            [href]="'https://plants.ces.ncsu.edu/plants/' + note.source + '/'"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="'NC State Extension on ' + note.name"
+            >NC State Extension</a
+          ></small
+        >
+      </details>
+    }
+  } @empty {
+    <p>Your first payment will bring a flower to your garden.</p>
+  }
+</div>

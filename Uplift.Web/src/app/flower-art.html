@@ -1,0 +1,87 @@
+@let flower = data();
+<svg viewBox="0 0 140 120" aria-hidden="true">
+  <circle cx="70" cy="60" r="55" fill="var(--flower-background, #f1f6de)" />
+  @if (flower.species !== 'lotus') {
+    <path d="M70 110V52" stroke="#4e8653" stroke-width="5" />
+    <path d="M70 105Q36 108 35 82Q65 79 70 105M70 100Q103 99 104 75Q75 77 70 100" fill="#72ad63" />
+  }
+  <g class="petals">
+    @switch (flower.species) {
+      @case ('lotus') {
+        <ellipse cx="70" cy="93" rx="49" ry="10" fill="#9fded2" />
+        <path d="M70 80Q30 51 70 12Q110 51 70 80" fill="#f990aa" />
+        <path d="M70 83Q29 78 34 27Q68 35 70 68Q72 35 106 27Q111 78 70 83" fill="#ed7096" />
+        <path d="M70 85Q33 87 17 51Q50 46 70 74Q90 46 123 51Q107 87 70 85" fill="#ffb4c4" />
+        <path d="M70 85Q45 72 70 37Q95 72 70 85" fill="#ffe0e4" />
+      }
+      @case ('lavender') {
+        @for (angle of [-28, 0, 28]; track angle) {
+          <g [attr.transform]="'rotate(' + angle + ' 70 95)'">
+            <path d="M70 95V25" stroke="#508351" stroke-width="3" />
+            @for (y of [25, 37, 49, 61]; track y) {
+              <path
+                [attr.transform]="'translate(70 ' + y + ')'"
+                d="M0 7Q-16 2-10-9Q0-7 0 1Q1-7 10-9Q16 2 0 7"
+                [attr.fill]="y < 45 ? '#ac92de' : '#8363bd'"
+              />
+            }
+          </g>
+        }
+      }
+      @case ('morning-glory') {
+        @for (a of [0, 72, 144, 216, 288]; track a) {
+          <g [attr.transform]="'rotate(' + a + ' 70 52)'">
+            <circle cx="70" cy="32" r="23" fill="#8179d3" />
+            <path d="M70 14 77 55H63Z" fill="#c9bffc" />
+          </g>
+        }
+        <circle cx="70" cy="52" r="12" fill="white" />
+      }
+      @case ('hibiscus') {
+        @for (a of [0, 72, 144, 216, 288]; track a) {
+          <ellipse
+            cx="70"
+            cy="30"
+            rx="21"
+            ry="23"
+            fill="#f46a62"
+            [attr.transform]="'rotate(' + a + ' 70 52)'"
+          />
+        }
+        <circle cx="70" cy="52" r="16" fill="#c44153" />
+        <path d="M70 52Q93 35 105 22" stroke="#ffbe4e" stroke-width="4" fill="none" />
+        @for (x of [99, 105, 111]; track x) {
+          <circle [attr.cx]="x" cy="22" r="4" fill="#ffd570" />
+        }
+      }
+      @default {
+        @for (a of [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]; track a) {
+          <ellipse
+            cx="70"
+            cy="28"
+            rx="10"
+            ry="21"
+            fill="#ffc234"
+            [attr.transform]="'rotate(' + a + ' 70 52)'"
+          />
+          @if (flower.species === 'dandelion') {
+            <ellipse
+              cx="70"
+              cy="38"
+              rx="6"
+              ry="21"
+              fill="#ffe257"
+              [attr.transform]="'rotate(' + (a + 15) + ' 70 52)'"
+            />
+          }
+        }
+        <circle
+          cx="70"
+          cy="52"
+          [attr.r]="flower.species === 'sunflower' ? 22 : 13"
+          [attr.fill]="flower.species === 'sunflower' ? '#965633' : '#ffae18'"
+        />
+      }
+    }
+  </g>
+</svg>

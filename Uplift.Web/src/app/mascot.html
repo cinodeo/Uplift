@@ -1,0 +1,85 @@
+@let look = outfit();
+<svg viewBox="0 0 200 214" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="100" cy="200" rx="73" ry="9" fill="#50754a" opacity=".22" />
+  <path
+    d="M57 154Q24 169 20 137Q39 126 57 154M142 154Q176 168 181 137Q159 127 142 154"
+    fill="#529958"
+  />
+  <path d="M26 141 49 153M174 141 150 153" stroke="#b0d875" stroke-width="4" />
+  <path d="M43 136H157L145 188C143 205 57 205 55 188Z" fill="#e88e62" />
+  <path
+    d="M46 141H154L150 157H74L80 186Q83 198 132 196Q64 207 55 188Z"
+    fill="#bd5d49"
+    opacity=".45"
+  />
+  <rect x="36" y="128" width="128" height="22" rx="10" fill="#f9ab76" />
+  <path d="M100 188Q73 169 88 164Q95 162 100 170Q110 156 116 168Q119 175 100 188" fill="#ffdf9b" />
+  <path d="M99 64Q100 28 53 19Q43 59 99 64" fill="#4f9f57" />
+  <path d="M100 58Q98 14 144 8Q153 53 100 58" fill="#78ba50" />
+  <path d="M66 31Q91 43 100 62Q108 39 131 21" stroke="#38764c" stroke-width="5" fill="none" />
+  <path d="M29 99Q32 54 100 48Q168 54 171 99Q177 146 100 144Q23 146 29 99" fill="#88c55b" />
+  <path d="M34 94Q44 52 104 52Q159 55 164 95Q164 136 99 134Q31 133 34 94" fill="#bbe379" />
+  <ellipse cx="61" cy="111" rx="12" ry="6" fill="#f69579" />
+  <ellipse cx="139" cy="111" rx="12" ry="6" fill="#f69579" />
+  @for (x of [69, 131]; track x) {
+    <ellipse [attr.cx]="x" cy="97" rx="6" ry="8" fill="#243d2c" />
+    <circle [attr.cx]="x - 2" cy="94" r="2" fill="white" />
+  }
+  <path d="M91 108Q100 121 109 108" stroke="#243d2c" stroke-width="4.5" fill="none" />
+  @if (look.has('sunhat')) {
+    <path d="M45 60Q56 7 99 13Q146 6 155 60" fill="#ffcf65" />
+    <path d="M50 42Q100 31 150 42L155 59H45Z" fill="#d87848" />
+    <path
+      d="M14 66Q19 48 100 48Q181 48 186 66Q185 80 100 70Q15 80 14 66"
+      fill="#ffd87b"
+      stroke="#cd8945"
+      stroke-width="3"
+    />
+    <path d="M32 63Q60 54 99 55" fill="none" stroke="#ffedaa" stroke-width="5" />
+  }
+  @if (look.has('crown')) {
+    <path d="M45 68Q100 47 155 68" fill="none" stroke="#347852" stroke-width="10" />
+    @for (x of [56, 100, 144]; track x) {
+      <g [attr.transform]="'translate(' + x + ' ' + (x === 100 ? 53 : 64) + ')'">
+        <path d="M0 5Q-22-20 0-38Q21-20 0 5" fill="#ff98b0" />
+        <path d="M0 7Q-25 7-23-19Q-6-18 0-4Q6-18 23-19Q25 7 0 7" fill="#ee698c" />
+        <circle cy="1" r="6" fill="#ffdd73" />
+      </g>
+    }
+  }
+  @if (look.has('glasses')) {
+    <g fill="none" stroke="#8b3658" stroke-width="5">
+      <circle cx="69" cy="97" r="20" />
+      <circle cx="131" cy="97" r="20" />
+      <path d="M89 98Q100 91 111 98M49 95 35 90M151 95 165 90" />
+    </g>
+  }
+  @if (look.has('shades')) {
+    <path
+      d="M40 84H160L155 99Q147 128 115 109L106 93H94L85 109Q53 128 45 99Z"
+      fill="#254450"
+      stroke="#39a995"
+      stroke-width="5"
+    />
+    <path d="M62 91 56 100M73 91 64 105M130 91 122 103" stroke="#b0f7de" stroke-width="4" />
+  }
+  @if (look.has('scarf')) {
+    <path d="M122 144 151 179 129 191 103 149Z" fill="#418bb0" />
+    <path d="M45 132Q100 146 155 132L151 154Q100 165 49 154Z" fill="#6cc6df" />
+    <path
+      d="M57 147Q100 155 143 147M129 176 139 170"
+      fill="none"
+      stroke="#c2eff7"
+      stroke-width="4"
+    />
+  }
+  @if (look.has('bow')) {
+    <path
+      d="M100 144Q52 110 63 147Q53 181 100 153Q147 181 137 147Q148 110 100 144"
+      fill="#fa7a60"
+      stroke="#bd4e41"
+      stroke-width="3"
+    />
+    <circle cx="100" cy="148" r="11" fill="#ffcf85" />
+  }
+</svg>

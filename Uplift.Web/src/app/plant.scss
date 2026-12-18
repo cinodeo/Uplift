@@ -1,0 +1,34 @@
+:host {
+  display: block;
+  position: relative;
+}
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+button {
+  --flower-background: transparent;
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  background: transparent;
+  border-radius: 35%;
+}
+button:focus-visible {
+  outline: 3px solid #fff;
+  box-shadow: 0 0 0 6px #245c42;
+}
+app-flower-art {
+  position: absolute;
+  top: -4%;
+  width: 100%;
+  transform-origin: bottom;
+  filter: drop-shadow(0 0 3px #fff6cc);
+}
+@media (prefers-reduced-motion: no-preference) {
+  button:is(:hover, :focus-visible) app-flower-art {
+    transform: perspective(450px) rotateY(-14deg) scale(1.07);
+  }
+}

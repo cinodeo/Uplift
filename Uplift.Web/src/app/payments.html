@@ -1,0 +1,237 @@
+<div class="row">
+  <button class="plain" [disabled]="busy()" (click)="back.emit()">← {{ backLabel() }}</button>
+  <button class="plain" [disabled]="busy()" (click)="load()">Refresh history</button>
+</div>
+<h2>{{ debt().creditorName }} · Payments</h2>
+@if (busy()) {
+  <p role="status">Updating history…</p>
+}
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
+@if (duplicate(); as pending) {
+  <article class="duplicate">
+    <div role="alert">
+      <h2>Possible duplicate payment</h2>
+      <p>
+        Entry #{{ pending.confirmDuplicateOf }} already records
+        <strong>{{ pending.amount | currency: 'PHP' : '₱' }}</strong> for
+        {{ debt().creditorName }} on {{ pending.date }}.
+      </p>
+      <p>Nothing new has been saved. Continue only if this is a separate payment.</p>
+    </div>
+    <div class="row">
+      <button (click)="cancel()">Cancel payment</button>
+      <button class="plain" (click)="send(pending)">Save anyway</button>
+    </div>
+  </article>
+}
+@if (message()) {
+  <p role="status">{{ message() }}</p>
+}
+@if (data(); as ledger) {
+  @if (ledger.paid > 0 && !editing()) {
+    <button class="plain" [disabled]="busy()" (click)="flowers.emit()">View my flowers →</button>
+  }
+  <article>
+    @if (ledger.settledOn) {
+      @if (celebrating()) {
+        <app-flower-reward
+          [source]="debt().id"
+          (dismissed)="celebrating.set(false)"
+          (collection)="flowers.emit()"
+        />
+      }
+      <div class="bloom" role="status">
+        <app-plant [loan]="ledger" />
+        <div>
+          <h2>Your plant has bloomed!</h2>
+          <strong>Settlement confirmed on {{ ledger.settledOn }}</strong>
+          <div class="reward">
+            {{ ledger.settlementXp }} XP for this debt · {{ ledger.settlementCoins }} garden coins
+          </div>
+        </div>
+      </div>
+    } @else {
+      <small>Estimated balance · {{ ledger.today }} Manila</small>
+      <strong class="balance">{{ ledger.estimatedBalance | currency: 'PHP' : '₱' }}</strong>
+    }
+    <p>Total payments {{ ledger.paid | currency: 'PHP' : '₱' }}</p>
+    @if (ledger.confirmedBalance !== null) {
+      <p>
+        Creditor snapshot {{ ledger.confirmedBalance | currency: 'PHP' : '₱' }} at the end of
+        {{ ledger.balanceAsOf }}. Only later activity changes the estimate.
+      </p>
+    } @else {
+      <p>Estimate based on the scheduled total and recorded activity.</p>
+    }
+    @if (ledger.excess > 0) {
+      <p class="notice">
+        Unverified excess {{ ledger.excess | currency: 'PHP' : '₱' }}. Confirm this difference with
+        your creditor.
+      </p>
+    }
+    @if (!ledger.settledOn && !editing()) {
+      @if (awaitingConfirmation()) {
+        <p class="notice">
+          The estimated balance is zero. If your creditor has confirmed payoff, confirm settlement
+          below. No additional payment is needed to mark this debt cleared.
+        </p>
+      }
+      <div class="row">
+        <button [class.plain]="!awaitingConfirmation()" (click)="start('settlement')">
+          Confirm settlement
+        </button>
+        <button [class.plain]="awaitingConfirmation()" (click)="start('payment')">
+          Record payment
+        </button>
+        <button class="plain" (click)="start('fee')">Add adjustment</button>
+      </div>
+    }
+  </article>
+
+  @if (retry(); as request) {
+    <button [disabled]="busy()" (click)="send(request)">Retry same request</button>
+  } @else if (!duplicate() && editing(); as edit) {
+    <form [formGroup]="form" (ngSubmit)="save()" ngNativeValidate>
+      <h2>
+        {{ edit.target && edit.kind !== 'undo' ? 'Correct ' : ''
+        }}{{
+          edit.choice === 'partial'
+            ? 'Partial payment'
+            : edit.choice === 'payoff'
+              ? 'Entire debt payment'
+              : labels[edit.kind]
+        }}
+        @if (edit.target) {
+          #{{ edit.target.sequence }}
+        }
+      </h2>
+      @if (edit.kind === 'settlement') {
+        <p>
+          Confirm only if your creditor has verified settlement. This preserves all recorded
+          amounts.
+        </p>
+      } @else if (edit.kind === 'undo') {
+        <p>
+          Reverse {{ labels[edit.target!.kind] }} from {{ edit.target!.date }}? The original stays
+          in history.
+        </p>
+      } @else if (edit.choice === 'payoff') {
+        <p>
+          Enter the actual amount you paid to clear this loan. Your creditor’s payoff amount may
+          differ from the estimate. Confirm settlement separately after saving.
+        </p>
+      } @else if (edit.choice === 'partial') {
+        <p>Enter the amount you paid. It counts toward the earliest unpaid installment first.</p>
+      } @else if (edit.tick) {
+        <p>Record the remainder due {{ edit.tick.due }} as a payment.</p>
+      }
+      <fieldset [disabled]="busy()">
+        @if (edit.kind === 'fee' && !edit.target) {
+          <label
+            >Adjustment type<select formControlName="kind">
+              <option value="fee">Fee</option>
+              <option value="waiver">Waiver</option>
+              <option value="increase">Balance increase</option>
+              <option value="decrease">Balance decrease</option>
+            </select></label
+          >
+        }
+        @if (edit.kind !== 'undo' && edit.kind !== 'settlement') {
+          <label
+            >Amount (₱)<input
+              formControlName="amount"
+              type="number"
+              required
+              min="0.01"
+              max="999999999"
+              step="0.01"
+              [readOnly]="!!edit.tick"
+          /></label>
+        }
+        @if (edit.kind !== 'undo') {
+          <label
+            >Entry date<input type="date" formControlName="date" [max]="ledger.today" required
+          /></label>
+        }
+      </fieldset>
+      <button [disabled]="busy()">
+        {{
+          edit.kind === 'undo'
+            ? 'Confirm undo'
+            : edit.kind === 'settlement'
+              ? 'Creditor confirmed settlement'
+              : 'Save entry'
+        }}
+      </button>
+      <button type="button" class="plain" [disabled]="busy()" (click)="cancel()">Cancel</button>
+    </form>
+  }
+
+  @if (!ledger.settledOn) {
+    <article>
+      <h2>Estimated installments</h2>
+      @if (ledger.installments.length) {
+        <p>
+          Payments fill the earliest unpaid month first. Adjustments affect the balance only. Your
+          creditor may allocate payments differently.
+        </p>
+        @if (next(); as item) {
+          @if (!editing() && !awaitingConfirmation()) {
+            <button (click)="start('payment', undefined, item)">
+              Record {{ item.remaining | currency: 'PHP' : '₱' }} due {{ item.due }}
+            </button>
+          }
+        } @else {
+          <p>Scheduled payments complete. Settlement still needs confirmation.</p>
+        }
+        <ul tabindex="0" aria-label="Installments">
+          @for (part of ledger.installments; track part.due) {
+            <li class="row">
+              <span>{{ part.due }}</span><span
+                >{{ part.overdue ? 'Overdue · ' : ''
+                }}{{
+                  part.remaining === 0 ? 'Paid' : (part.remaining | currency: 'PHP' : '₱')
+                }}</span
+              >
+            </li>
+          }
+        </ul>
+      } @else {
+        <p>Edit this debt to add a first due date and see installments.</p>
+      }
+    </article>
+  }
+  <article>
+    <h2>History</h2>
+    @for (entry of history(); track entry.sequence) {
+      <section>
+        <strong
+          >#{{ entry.sequence }} {{ labels[entry.kind] }}
+          {{ entry.amount | currency: 'PHP' : '₱' }}</strong
+        >
+        <div>
+          {{ entry.date }}
+          @if (entry.replaces) {
+            · {{ entry.kind === 'undo' ? 'Reverses' : 'Corrects' }} #{{ entry.replaces }}
+          }
+          @if (!entry.active && entry.kind !== 'undo') {
+            · Superseded
+          }
+          @if (entry.installmentDue) {
+            · Due {{ entry.installmentDue }}
+          }
+        </div>
+        @if (entry.active && !editing() && (!ledger.settledOn || entry.kind === 'settlement')) {
+          @if (entry.kind !== 'settlement') {
+            <button class="plain" (click)="start(entry.kind, entry)">Correct</button>
+          }
+          <button class="plain" (click)="start('undo', entry)">Undo</button>
+        }
+      </section>
+    } @empty {
+      <p>No activity recorded yet.</p>
+    }
+  </article>
+}

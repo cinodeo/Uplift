@@ -1,0 +1,168 @@
+@let view = data();
+<section class="garden" [class.night]="night()">
+  <app-garden-sky aria-hidden="true" [class.after-dark]="night()" />
+  <div class="copy">
+    <div class="garden-heading">
+      <div class="kicker"><app-icon name="leaf" /> Your repayment garden</div>
+      <strong class="xp"><app-icon name="star" />{{ view.xp.total }} XP</strong>
+    </div>
+    @if (view.total) {
+      <h1>
+        {{ view.cleared }} of {{ view.total }} {{ view.total === 1 ? 'debt' : 'debts' }} cleared
+      </h1>
+      <div class="meter">
+        <progress
+          aria-label="Confirmed debts cleared"
+          [value]="view.cleared"
+          [max]="view.total"
+        ></progress
+        ><b>{{ view.progressPercent }}%</b>
+      </div>
+      @if (milestones()) {
+        <button class="badge" (click)="showCollection()">
+          <app-icon name="leaf" />View all plants <app-icon name="arrow" />
+        </button>
+      } @else {
+        <button class="badge" (click)="navigate.emit('milestone')">
+          <app-icon name="award" />
+          {{ view.nextMilestone ? 'Next up · ' + view.nextMilestone : 'All debts cleared' }}
+          <app-icon name="arrow" />
+        </button>
+      }
+    } @else {
+      <h1>Grow your garden</h1>
+      <p>
+        Each debt gets a plant. A payment helps it grow, and a confirmed settlement makes it bloom.
+      </p>
+      <button (click)="navigate.emit('form')">+ Add debt</button>
+    }
+  </div>
+  <div class="plants">
+    @for (loan of featured(); track loan.debt.id; let i = $index) {
+      <app-plant
+        [loan]="loan"
+        [variant]="i"
+        [flower]="earned().get(loan.debt.id)"
+        (replay)="selected.set($event)"
+      />
+    } @empty {
+      <app-plant />
+    }
+  </div>
+</section>
+@if (selected(); as bloom) {
+  <app-flower-reward [source]="bloom" (dismissed)="dismissReplay()" />
+}
+@if (milestones()) {
+  <app-flower-book [flowers]="view.garden.flowers" (replay)="selected.set($event)" />
+  <app-garden-awards [data]="view" />
+  <p>
+    Progress counts confirmed settlements across all tracked debts. Adding a debt changes the
+    percentage. Fees only affect the balance.
+  </p>
+  <h2 #collection tabindex="-1">My plants</h2>
+  <p>A sprout grows with your first payment. Confirming settlement makes it bloom.</p>
+  <div class="badges">
+    @for (loan of view.loans; track loan.debt.id; let i = $index) {
+      <article>
+        <app-plant
+          [loan]="loan"
+          [variant]="i"
+          [flower]="earned().get(loan.debt.id)"
+          (replay)="selected.set($event)"
+        />
+        <strong>{{ loan.debt.creditorName }}</strong>
+        <small>{{
+          loan.settledOn ? 'Cleared · ' + loan.settledOn : loan.paid ? 'Growing' : 'Sprout'
+        }}</small>
+        @if (loan.settledOn) {
+          <b class="credit">{{ view.xp.perSettlement }} XP</b>
+        }
+        <small>{{ loan.paid | currency: 'PHP' : '₱' }} paid</small>
+      </article>
+    } @empty {
+      <p>No debts yet</p>
+    }
+  </div>
+} @else {
+  <section class="stats" aria-label="Payment summary">
+    <article>
+      <span class="symbol"><app-icon name="coin" /></span>
+      <div>
+        Total paid<strong>{{ view.totalPaid | currency: 'PHP' : '₱' }}</strong>
+      </div>
+    </article>
+    <article>
+      <span class="symbol"><app-icon name="calendar" /></span>
+      <div>
+        Paid this month<strong>{{ view.paidThisMonth | currency: 'PHP' : '₱' }}</strong>
+      </div>
+    </article>
+    <article>
+      <span class="symbol"><app-icon name="wallet" /></span>
+      <div>
+        Estimated remaining<strong>{{
+          view.estimatedOutstanding === null
+            ? 'Unknown'
+            : (view.estimatedOutstanding | currency: 'PHP' : '₱')
+        }}</strong>
+        @if (view.unknownBalances) {
+          <small>Missing balances · {{ view.unknownBalances }}</small>
+        }
+      </div>
+    </article>
+  </section>
+  <div class="panels">
+    <article>
+      <div class="line">
+        <h2>Upcoming payments</h2>
+        <button class="link" (click)="navigate.emit('tracker')">
+          Tracker <app-icon name="arrow" />
+        </button>
+      </div>
+      @for (loan of upcoming(); track loan.debt.id; let i = $index) {
+        @if (loan.next; as due) {
+          <div class="line">
+            <div class="date">
+              {{ due.due | date: 'MMM' }}<b>{{ due.due | date: 'dd' }}</b>
+            </div>
+            <div class="grow">
+              <strong>{{ loan.debt.creditorName }}</strong><small [class.late]="due.overdue"
+                >{{ due.overdue ? 'Overdue' : 'Due' }} · {{ due.due | date: 'MMM d, y' }}</small
+              >
+            </div>
+            <b>{{ due.remaining | currency: 'PHP' : '₱' }}</b>
+            <button
+              class="tick"
+              [attr.aria-label]="'Review payment for ' + loan.debt.creditorName"
+              (click)="tick.emit(loan)"
+            >
+              <app-icon name="check" />
+            </button>
+          </div>
+        }
+      } @empty {
+        <p>{{ view.total ? 'No unpaid dated installments.' : 'No debts yet' }}</p>
+      }
+    </article>
+    <article>
+      <div class="line">
+        <h2>Recent payments</h2>
+        <app-icon name="tracker" />
+      </div>
+      @for (entry of view.recent; track entry.debtId + '-' + entry.sequence) {
+        <div class="line">
+          <span class="symbol"><app-icon name="check" /></span>
+          <div class="grow">
+            <strong>{{ entry.creditorName }}</strong><small>{{
+              entry.date | date: 'MMM d, y'
+            }}</small>
+          </div>
+          <b>{{ entry.amount | currency: 'PHP' : '₱' }}</b>
+        </div>
+      } @empty {
+        <p>Recorded payments will appear here.</p>
+      }
+    </article>
+  </div>
+}

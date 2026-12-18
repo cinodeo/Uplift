@@ -1,0 +1,137 @@
+@let view = data();
+<div class="row">
+  <button class="quiet" [disabled]="busy()" (click)="tracker.emit()">← My debts</button>
+  <button class="quiet" [disabled]="busy()" (click)="refresh.emit()">Refresh path</button>
+</div>
+<section class="banner">
+  <div>
+    <small><app-icon name="leaf" /> {{ view.path.manual ? 'Custom order' : 'Snowball' }}</small>
+    <h1>Uplift Path</h1>
+    <p>
+      Protect essential expenses and minimum payments first. Use this order for any extra money you
+      choose to put toward debt.
+    </p>
+  </div>
+  @if (rows().get(order()[0]); as first) {
+    <app-plant [loan]="first.loan" [variant]="first.index" />
+  } @else {
+    <app-plant />
+  }
+</section>
+@if (view.path.urgent.length) {
+  <section class="attention">
+    <h2><app-icon name="calendar" /> Overdue or due within 7 days</h2>
+    <p>Earliest unpaid installment per debt. Check your creditor’s current minimum.</p>
+    @for (id of view.path.urgent; track id) {
+      @let loan = rows().get(id)!.loan;
+      @if (loan.next; as next) {
+        <div class="row due">
+          <div>
+            <strong>{{ loan.debt.creditorName }}</strong>
+            <span [class.late]="next.overdue"
+              >{{ next.overdue ? 'Overdue' : next.due === view.asOf ? 'Due today' : 'Due soon' }} ·
+              {{ next.due | date: 'MMM d, y' }}</span
+            >
+          </div>
+          <b>{{ next.remaining | currency: 'PHP' : '₱' }}</b>
+          <button class="quiet" [disabled]="busy()" (click)="payments.emit(loan)">Review</button>
+        </div>
+      }
+    }
+  </section>
+}
+@if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
+@if (order().length) {
+  <h2>
+    {{
+      draft()
+        ? 'Preview your order'
+        : view.path.manual
+          ? 'Your saved order'
+          : 'Smallest balance first'
+    }}
+  </h2>
+  <p>
+    Estimated balances as of {{ view.asOf | date: 'MMM d, y' }}. You can pay any debt in any order.
+  </p>
+}
+<div class="actions">
+  @if (draft(); as ids) {
+    <button [disabled]="busy()" (click)="save.emit(ids)">Save order</button>
+    <button class="quiet" [disabled]="busy()" (click)="cancel()">Cancel</button>
+  } @else if (view.path.manual) {
+    <button class="quiet" [disabled]="busy()" (click)="save.emit([])">Reset to Snowball</button>
+  }
+</div>
+<p role="status">{{ busy() ? 'Saving path…' : announcement() }}</p>
+<ol>
+  @for (id of order(); track id; let i = $index) {
+    @let row = rows().get(id)!;
+    @let loan = row.loan;
+    <li [class.focus]="i === 0">
+      <b class="rank">{{ i + 1 }}</b>
+      <app-plant [loan]="loan" [variant]="row.index" />
+      <div class="info">
+        @if (i === 0) {
+          <small>First on your path</small>
+        }
+        <strong>{{ loan.debt.creditorName }}</strong>
+        <span
+          >{{ loan.debt.monthlyPayment | currency: 'PHP' : '₱' }} ×
+          {{ loan.debt.loanTermMonths }} months</span
+        >
+      </div>
+      <b>{{ loan.estimatedBalance | currency: 'PHP' : '₱' }}</b>
+      <div class="controls">
+        @if (order().length > 1) {
+          <button
+            class="quiet"
+            [attr.aria-label]="'Move ' + loan.debt.creditorName + ' up'"
+            [disabled]="busy() || $first"
+            (click)="move(i, -1)"
+          >
+            ↑
+          </button>
+          <button
+            class="quiet"
+            [attr.aria-label]="'Move ' + loan.debt.creditorName + ' down'"
+            [disabled]="busy() || $last"
+            (click)="move(i, 1)"
+          >
+            ↓
+          </button>
+        }
+        <button [disabled]="busy()" (click)="payments.emit(loan)">Payments</button>
+      </div>
+    </li>
+  } @empty {
+    <li>
+      {{
+        !view.total
+          ? 'Add a debt to start your path.'
+          : view.total === view.cleared
+            ? 'All tracked debts are cleared.'
+            : 'No positive balances to rank.'
+      }}
+    </li>
+  }
+</ol>
+@if (view.path.review.length) {
+  <h2>Check with your creditor</h2>
+  @for (id of view.path.review; track id) {
+    @let loan = rows().get(id)!.loan;
+    <article class="row">
+      <div>
+        <strong>{{ loan.debt.creditorName }}</strong>
+        <span>{{
+          loan.estimatedBalance === null
+            ? 'Unknown balance'
+            : 'Zero estimate · settlement unconfirmed'
+        }}</span>
+      </div>
+      <button [disabled]="busy()" (click)="payments.emit(loan)">Payments</button>
+    </article>
+  }
+}

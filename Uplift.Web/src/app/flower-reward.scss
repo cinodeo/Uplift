@@ -1,0 +1,133 @@
+dialog {
+  width: min(410px, 92vw);
+  max-height: 92dvh;
+  border: 1px solid #fff;
+  border-radius: 32px;
+  background:
+    radial-gradient(ellipse at 50% 35%, #fff7c6, transparent 58%),
+    linear-gradient(#e7f4dd, #fffdf5 70%);
+  padding: 28px 24px 18px;
+  text-align: center;
+  color: #174733;
+  overflow-wrap: anywhere;
+  box-shadow: 0 20px 80px #09271d59;
+}
+dialog::backdrop {
+  background: #07291fc4;
+  backdrop-filter: blur(5px);
+}
+.ribbon {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 900;
+  color: #775617;
+}
+h2 {
+  font: 650 clamp(24px, 6vw, 32px) var(--display);
+  margin: 10px 0;
+}
+.stage {
+  perspective: 650px;
+  padding: 12px 0;
+}
+.medal {
+  position: relative;
+  transform-style: preserve-3d;
+  width: min(48vw, 29vh, 210px);
+  aspect-ratio: 1;
+  margin: auto;
+  border-radius: 50%;
+  background: radial-gradient(#fffbe4, #e2f2c4);
+  border: 5px solid #fffef0;
+  box-shadow:
+    0 0 0 2px #e8bd58,
+    0 7px #d8ab59,
+    0 15px 18px #65380429;
+}
+app-flower-art {
+  position: absolute;
+  inset: 7% 0;
+  transform: translateZ(32px);
+}
+i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font: 26px/1 sans-serif;
+  color: #eda632;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-4.6em) translateZ(45px);
+  font-size: min(5vw, 3.5vh, 25px);
+  text-shadow: 0 2px white;
+}
+strong {
+  display: block;
+  font: 650 26px var(--display);
+  margin: 10px 0 3px;
+}
+small {
+  font-weight: 850;
+  color: #517352;
+}
+p {
+  margin: 14px auto 20px;
+  max-width: 32ch;
+}
+button {
+  width: 100%;
+}
+.link {
+  background: transparent;
+  color: #285737;
+  margin-top: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: arrive 0.35s ease-out;
+  }
+  .medal {
+    animation: turn 1.65s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  }
+  i {
+    animation: glint 1s ease-in-out 2 alternate;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+  @keyframes turn {
+    0% {
+      transform: rotateY(-88deg) rotateX(24deg) scale(0.4);
+    }
+    55% {
+      transform: rotateY(24deg) rotateX(-9deg) scale(1.03);
+    }
+    80% {
+      transform: rotateY(-9deg) rotateX(6deg);
+    }
+    100% {
+      transform: rotateY(0);
+    }
+  }
+  @keyframes glint {
+    50% {
+      opacity: 0.2;
+      scale: 0.8;
+    }
+  }
+}
+.fact {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #ecf4df;
+  font-size: 14px;
+  b {
+    display: block;
+  }
+  a {
+    color: #285737;
+  }
+}

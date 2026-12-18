@@ -1,0 +1,66 @@
+.balance {
+  display: block;
+  font-size: 1.75rem;
+}
+.notice {
+  border-left: 4px solid #e7c99d;
+  padding-left: 1rem;
+}
+ul {
+  padding: 0;
+  max-height: 18rem;
+  overflow: auto;
+}
+section,
+li {
+  padding: 0.75rem 0;
+  border-top: 1px solid #d5e1d4;
+}
+.plain {
+  margin: 0;
+}
+form {
+  border-color: #46765d;
+}
+.bloom {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: linear-gradient(105deg, #fff4c9, #ebf6df);
+  border-radius: 18px;
+  padding: 20px;
+}
+.bloom app-plant {
+  width: 24%;
+  max-width: 100px;
+  flex: none;
+}
+.bloom h2 {
+  font: 650 clamp(20px, 3vw, 30px) var(--display);
+  margin: 0 0 5px;
+}
+.reward {
+  margin-top: 8px;
+  font-weight: 900;
+  color: #77500c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bloom app-plant {
+    animation: grow 0.55s ease-out;
+    transform-origin: bottom center;
+  }
+  @keyframes grow {
+    from {
+      transform: scale(0.75);
+    }
+    70% {
+      transform: scale(1.06);
+    }
+  }
+}
+.duplicate {
+  background: #fff7df;
+  border: 2px solid #bd8533;
+  color: #573b19;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,43 @@
+<dialog #reward aria-labelledby="reward-title" (cancel)="dismiss()">
+  <div class="ribbon">✦ &nbsp; {{ replay() ? 'Milestone' : 'Settlement confirmed' }} &nbsp; ✦</div>
+  <h2 id="reward-title">{{ replay() ? 'Your collected flower' : 'You earned a flower!' }}</h2>
+  <div aria-live="polite">
+    @if (flower(); as bloom) {
+      @let note = notes[bloom.species];
+      <div class="stage" aria-hidden="true">
+        <div class="medal">
+          <app-flower-art [data]="bloom" />
+          @for (angle of [15, 70, 130, 195, 245, 310]; track angle) {
+            <i [style.--angle]="angle + 'deg'" [style.animation-delay.ms]="$index * 95">✦</i>
+          }
+        </div>
+      </div>
+      <strong>{{ note.name }}</strong>
+      <small>{{ bloom.creditorName }} · Cleared</small>
+      <p>{{ note.message }}</p>
+      @if (replay()) {
+        <div class="fact">
+          <b>Flower fact</b>
+          {{ note.fact }}
+          <a
+            [href]="'https://plants.ces.ncsu.edu/plants/' + note.source + '/'"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="'NC State Extension on ' + note.name"
+            >NC State Extension</a
+          >
+        </div>
+      }
+    } @else if (flower() === undefined) {
+      <p>Opening your bloom…</p>
+    } @else {
+      <p>Your settlement was saved. Visit Milestone to see your flowers.</p>
+    }
+  </div>
+  <button autofocus (click)="dismiss()">
+    {{ replay() ? 'Back to flowers' : 'Continue' }}
+  </button>
+  @if (!replay()) {
+    <button class="link" (click)="collection.emit()">View my garden</button>
+  }
+</dialog>

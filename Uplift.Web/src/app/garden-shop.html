@@ -1,0 +1,69 @@
+@let wallet = garden();
+@let chosen = preview();
+<div class="layout">
+  <aside #fitting tabindex="-1">
+    <div class="scene">
+      <h1>Meet Pip</h1>
+      <p>{{ chosen ? 'Trying on ' + chosen.name : 'Your garden companion' }}</p>
+      <app-mascot [items]="wallet.items" [preview]="chosen" />
+    </div>
+    <div class="purse">
+      <strong>{{ wallet.available }} coins available</strong>
+      <p>{{ wallet.earned }} earned · {{ wallet.spent }} spent</p>
+      @if (wallet.pending) {
+        <p>
+          You keep your accessories. The next {{ wallet.pending }} coins will cover purchases from a
+          reversed settlement.
+        </p>
+      }
+      @if (chosen) {
+        @if (chosen.owned) {
+          <button
+            [disabled]="busy()"
+            (click)="change.emit({ item: chosen, action: chosen.equipped ? 'remove' : 'wear' })"
+          >
+            {{ chosen.equipped ? 'Remove' : 'Wear' }} {{ chosen.name }}
+          </button>
+        } @else {
+          <button
+            [disabled]="busy() || wallet.available < chosen.price"
+            (click)="change.emit({ item: chosen, action: 'buy' })"
+          >
+            Buy &amp; wear · {{ chosen.price }} coins
+          </button>
+          @if (wallet.available < chosen.price) {
+            <p>More coins needed. You can still try it on.</p>
+          }
+        }
+        <button class="clear" [disabled]="busy()" (click)="preview.set(undefined)">Cancel</button>
+      }
+      @if (error()) {
+        <p role="alert">{{ error() }}</p>
+        <button [disabled]="busy()" (click)="refresh.emit()">Refresh shop</button>
+      }
+    </div>
+  </aside>
+  <section>
+    <h2>Garden shop</h2>
+    <p>
+      Each confirmed settlement earns {{ wallet.perSettlement }} coins. Try on any accessory for
+      free. Garden coins have no cash value.
+    </p>
+    <div class="shelf">
+      @for (item of wallet.items; track item.code) {
+        <button
+          class="item"
+          [disabled]="busy()"
+          [attr.aria-pressed]="chosen?.code === item.code"
+          (click)="preview.set(item); fitting.focus()"
+        >
+          <app-mascot [items]="[]" [preview]="item" />
+          <strong>{{ item.name }}</strong>
+          <span>{{
+            item.equipped ? 'Wearing' : item.owned ? 'Owned' : item.price + ' coins'
+          }}</span>
+        </button>
+      }
+    </div>
+  </section>
+</div>

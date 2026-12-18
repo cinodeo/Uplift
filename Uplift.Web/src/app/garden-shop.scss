@@ -1,0 +1,118 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 32px;
+  align-items: start;
+}
+aside,
+.item {
+  border-radius: 22px;
+  background: white;
+  border: 1px solid #dce6d6;
+  overflow: hidden;
+  color: #204532;
+  text-align: center;
+}
+.scene {
+  background:
+    linear-gradient(#e9f5de 5%, transparent 78%),
+    url('/meadow.svg') right bottom/cover;
+  padding: 26px 0 14px;
+}
+h1,
+h2 {
+  font: 650 32px var(--display);
+  margin: 0;
+}
+p {
+  margin: 8px 0 18px;
+}
+.scene app-mascot {
+  width: 63%;
+  max-width: 215px;
+  margin: auto;
+}
+.purse {
+  padding: 20px;
+}
+.purse strong {
+  display: inline-block;
+  border-radius: 20px;
+  background: #fff1c4;
+  color: #68480e;
+  padding: 6px 16px;
+}
+.clear {
+  background: white;
+  color: #315d41;
+}
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.item {
+  display: grid;
+  justify-items: center;
+  padding: 18px 8px;
+  gap: 6px;
+  font-size: 16px;
+}
+.item:hover,
+.item[aria-pressed='true'] {
+  background: #edfadf;
+  border-color: #4d825e;
+  box-shadow: inset 0 0 0 1px #4d825e;
+}
+.item app-mascot {
+  width: 90px;
+  margin-bottom: 6px;
+}
+.item span {
+  color: #7c510b;
+  font-size: 14px;
+}
+button:disabled {
+  opacity: 0.6;
+}
+[role='alert'] {
+  color: #983626;
+}
+@media (max-width: 850px) {
+  .shelf {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .layout {
+    display: block;
+  }
+  .scene {
+    padding: 12px;
+  }
+  .scene app-mascot {
+    width: 114px;
+  }
+  .scene p {
+    margin: 3px;
+  }
+  h1,
+  h2 {
+    font-size: 24px;
+  }
+  .purse {
+    padding: 12px;
+  }
+  .purse p {
+    margin: 6px;
+  }
+  section {
+    margin-top: 18px;
+  }
+  .item {
+    padding: 10px 4px;
+  }
+  .item app-mascot {
+    width: 72px;
+  }
+}

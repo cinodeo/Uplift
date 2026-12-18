@@ -1,0 +1,211 @@
+:host {
+  display: block;
+  max-width: 900px;
+  margin: auto;
+}
+.row,
+.banner,
+li,
+.controls,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.row,
+.banner {
+  justify-content: space-between;
+}
+.row,
+.actions {
+  flex-wrap: wrap;
+}
+.banner {
+  padding: 24px 5%;
+  background:
+    linear-gradient(90deg, #e6f3dc 35%, #e6f3dcde 58%, transparent 90%),
+    url('/meadow.svg') right bottom/cover;
+  border-radius: 24px;
+  margin: 16px 0;
+}
+.banner div {
+  max-width: 60%;
+}
+h1,
+h2 {
+  font: 650 24px var(--display);
+  margin: 0;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 46px);
+  letter-spacing: -1px;
+}
+h2 {
+  margin-top: 24px;
+}
+small {
+  color: #346345;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 900;
+  font-size: 12px;
+}
+p {
+  margin: 0.5rem 0 1rem;
+}
+p:empty {
+  display: none;
+}
+app-plant {
+  width: 64px;
+  flex: none;
+}
+.banner app-plant {
+  width: 19%;
+  margin-right: 5%;
+}
+.attention,
+article,
+li {
+  border: 1px solid #dae4d5;
+  border-radius: 20px;
+  background: white;
+  padding: 16px 20px;
+  margin: 14px 0;
+}
+.attention {
+  background: #fff9e9;
+  border-color: #ebd7a1;
+}
+.attention h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.due {
+  border-top: 1px solid #efdfb7;
+  padding: 10px 0;
+}
+.due div,
+.info {
+  flex: 1;
+  min-width: 0;
+}
+span,
+strong {
+  display: block;
+}
+span {
+  color: #526858;
+  font-size: 14px;
+}
+.late,
+[role='alert'] {
+  color: #973e23;
+}
+ol {
+  list-style: none;
+  padding: 0;
+  position: relative;
+}
+ol:before {
+  content: '';
+  position: absolute;
+  left: 40px;
+  top: 20px;
+  bottom: 20px;
+  border-left: 3px dashed #92ba87;
+  z-index: -1;
+}
+.rank {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eef3e7;
+  width: 38px;
+  height: 38px;
+}
+.focus {
+  border: 2px solid #67a471;
+  background: #f1fae8;
+}
+.focus .rank {
+  background: #356b4a;
+  color: white;
+}
+li b {
+  font-size: 19px;
+}
+strong {
+  font-size: 18px;
+}
+.controls {
+  gap: 6px;
+}
+button {
+  min-height: 44px;
+}
+.quiet {
+  background: white;
+  border: 1px solid #c4d8c6;
+  color: #29573d;
+}
+.quiet:hover {
+  background: #def0d6;
+}
+.controls .quiet {
+  padding: 4px;
+  font-size: 21px;
+  min-width: 44px;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.actions:not(:empty) {
+  position: sticky;
+  top: 5px;
+  z-index: 1;
+  padding: 8px;
+  background: #f7f8f1;
+  border-radius: 14px;
+}
+@media (max-width: 680px) {
+  .banner {
+    background:
+      linear-gradient(125deg, #e6f3dc 52%, transparent),
+      url('/meadow.svg') right bottom/auto 200px;
+  }
+  .banner div {
+    max-width: 68%;
+  }
+  .banner app-plant {
+    width: 30%;
+    margin: 0;
+  }
+  .banner p {
+    font-size: 14px;
+  }
+  li {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    padding: 14px;
+    gap: 8px;
+  }
+  li app-plant {
+    width: 48px;
+  }
+  li > b:not(.rank) {
+    grid-column: 2/4;
+    justify-self: end;
+  }
+  .controls {
+    grid-column: 1/4;
+    justify-content: end;
+  }
+  .attention {
+    padding: 14px;
+  }
+  .due div {
+    flex-basis: 100%;
+  }
+}

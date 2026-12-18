@@ -1,0 +1,64 @@
+<svg viewBox="0 0 128 166" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="65" cy="153" rx="49" ry="8" fill="#537547" opacity=".19" />
+  <g stroke="#347449" stroke-width="4.5" fill="none">
+    <path d="M65 107Q61 89 65 73" />
+    @if (!flower() && (loan()?.settledOn || loan()?.paid)) {
+      <path d="M64 80Q69 64 62 39" />
+      <path fill="#5ea958" stroke="none" d="M65 77Q27 79 26 46Q59 43 65 77" />
+      <path fill="#90c951" stroke="none" d="M65 77Q27 79 26 46Z" />
+      <path fill="#428b53" stroke="none" d="M65 66Q97 68 101 39Q69 35 65 66" />
+      <path fill="#75b95e" stroke="none" d="M65 66Q97 68 101 39Z" />
+      @if (loan()?.settledOn) {
+        <g [attr.fill]="petals[variant() % 5]">
+          @for (angle of [0, 45, 90, 135, 180, 225, 270, 315]; track angle) {
+            <ellipse
+              cx="61"
+              cy="16"
+              rx="11"
+              ry="16"
+              [attr.transform]="'rotate(' + angle + ' 61 33)'"
+            />
+          }
+        </g>
+        <circle cx="61" cy="33" r="15" fill="#f08a35" stroke="#ffe78a" stroke-width="5" />
+        <path stroke="#fffbcb" stroke-width="3" d="m55 33 4 4 8-9" />
+        <path
+          fill="#fff"
+          stroke="none"
+          d="M18 11q0 10 9 10-9 0-9 10 0-10-9-10 9 0 9-10M102 1q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11"
+        />
+      } @else {
+        <path fill="#94cb57" stroke="none" d="M63 51Q42 27 70 14Q84 38 63 51" />
+        <path fill="#62ac51" stroke="none" d="M63 51Q42 27 70 14Z" />
+      }
+    }
+  </g>
+  <path fill="#408952" d="M64 101Q25 104 16 71Q52 63 64 101" />
+  <path fill="#72bb5f" d="M64 101Q25 104 16 71Z" />
+  <path fill="#63ad54" d="M64 94Q104 101 111 67Q76 61 64 94" />
+  <path fill="#95cb57" d="M64 94Q104 101 111 67Z" />
+  <g [attr.fill]="pots[variant() % 5]">
+    <path d="M26 106h76l-7 40q-1 9-31 9t-31-9Z" />
+    <path fill="#613325" opacity=".13" d="M26 106h76l-2 13H43l3 19q2 13 43 13-17 8-48 2-8-2-8-7Z" />
+    <rect x="21" y="99" width="86" height="15" rx="6" />
+  </g>
+  <path d="M29 103h21" stroke="#fff" opacity=".45" stroke-width="3" />
+  <g fill="#343b2e">
+    <ellipse cx="50" cy="129" rx="3.1" ry="4" />
+    <ellipse cx="78" cy="129" rx="3.1" ry="4" />
+  </g>
+  <path d="M60 133q4 6 8 0" stroke="#343b2e" fill="none" stroke-width="2.5" />
+  <path d="M41 135h6m34 0h6" stroke="#e57060" stroke-width="5" opacity=".7" />
+</svg>
+
+@if (flower(); as bloom) {
+  <button
+    type="button"
+    aria-haspopup="dialog"
+    [attr.aria-label]="'Replay ' + notes[bloom.species].name + ' for ' + bloom.creditorName"
+    [title]="'Replay ' + notes[bloom.species].name + ' for ' + bloom.creditorName"
+    (click)="replay.emit(bloom)"
+  >
+    <app-flower-art [data]="bloom" />
+  </button>
+}

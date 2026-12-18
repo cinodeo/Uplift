@@ -1,0 +1,54 @@
+:host {
+  display: block;
+}
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.petals {
+  filter: drop-shadow(0 2px 0 #70384b40) drop-shadow(0 4px 3px #24492935);
+}
+:host(:not(.bloomed)) .petals {
+  --reveal: calc(var(--paid) * 0.9);
+  mask-image: linear-gradient(
+    to top,
+    black var(--reveal),
+    rgb(0 0 0 / 14%) calc(var(--reveal) + 6%)
+  );
+  mask-origin: fill-box;
+  mask-clip: fill-box;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :host {
+    transition: transform 0.5s ease;
+  }
+  .petals {
+    animation: unfurl 900ms ease-out;
+    transform-origin: 70px 78px;
+  }
+  :host(.bloomed) .petals > path {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: open-petal 900ms 150ms ease-out backwards;
+    filter: drop-shadow(0 1px 1px #77214335);
+  }
+  :host(.bloomed) .petals > path:nth-child(even) {
+    animation-delay: 300ms;
+  }
+  @keyframes open-petal {
+    from {
+      transform: perspective(140px) rotateX(-70deg) scaleX(0.45);
+    }
+  }
+  @keyframes unfurl {
+    from {
+      transform: scale(0.45, 0.2);
+      opacity: 0.25;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}

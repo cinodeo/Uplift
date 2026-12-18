@@ -1,1 +1,72 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f6ef;
+  color: #193e30;
+  font:
+    1rem/1.5 system-ui,
+    sans-serif;
+}
+:focus-visible {
+  outline: 3px solid #995908;
+  outline-offset: 3px;
+}
+@font-face {
+  font-family: Nunito;
+  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --display: Fraunces, Georgia, serif;
+}
+body {
+  font-family: Nunito, system-ui, sans-serif;
+  background: #f7f8f1;
+  font-weight: 600;
+}
+button {
+  font: inherit;
+  font-weight: 800;
+  color: white;
+  background: #326849;
+  border: 0;
+  border-radius: 14px;
+  padding: 11px 17px;
+  cursor: pointer;
+}
+button:hover {
+  background: #244f39;
+}
+button.link {
+  background: none;
+  color: #336748;
+  padding: 5px;
+}
+button.tick {
+  display: grid;
+  place-items: center;
+  border: 1px solid #85ad91;
+  border-radius: 12px;
+  padding: 0;
+  color: #286144;
+  background: #f2faef;
+  min-width: 44px;
+  min-height: 44px;
+}
+button.tick:hover {
+  background: #d9efce;
+}
+@media (max-width: 800px) {
+  html {
+    scroll-padding-bottom: 105px;
+  }
+}

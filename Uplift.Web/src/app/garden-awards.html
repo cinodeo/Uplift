@@ -1,0 +1,84 @@
+@let view = data();
+<section aria-labelledby="badge-title">
+  <div class="heading">
+    <h2 id="badge-title">Milestone badges</h2>
+    <b>{{ view.xp.badgesEarned }} of {{ view.milestones.length }} earned</b>
+  </div>
+  <p>
+    Each confirmed settlement earns {{ view.xp.perSettlement }} XP. Points are just for motivation.
+    Missed payments never cost XP.
+  </p>
+  <div class="collection">
+    @for (item of view.milestones; track item.code) {
+      <article [class.earned]="item.reached" [class.next]="item.name === view.nextMilestone">
+        <svg viewBox="0 0 112 112" aria-hidden="true">
+          <path d="M31 62 13 97l19-4 9 15 15-38 15 38 9-15 19 4-18-35" fill="#43835d" />
+          <path d="M40 63 25 93l8-2 6 10 13-33m20-5 15 30-8-2-6 10-13-33" fill="#86bb81" />
+          <circle cx="56" cy="48" r="43" fill="#d9972a" />
+          <circle cx="56" cy="45" r="42" fill="#ffcf61" stroke="#ecaa31" stroke-width="2" />
+          <circle cx="56" cy="45" r="34" fill="#fff6cd" stroke="#fff" stroke-width="2" />
+          @switch (item.code) {
+            @case ('first-payment') {
+              <path d="M56 65V45" stroke="#396a42" stroke-width="5" />
+              <path d="M57 52Q28 56 31 31Q54 30 57 52" fill="#64a353" />
+              <path d="M55 43Q54 20 81 22Q81 46 55 43" fill="#92c451" />
+              <path d="M35 66Q56 51 77 66Z" fill="#b67640" />
+            }
+            @case ('first-clear') {
+              @for (a of [0, 60, 120, 180, 240, 300]; track a) {
+                <ellipse
+                  cx="56"
+                  cy="30"
+                  rx="10"
+                  ry="12"
+                  [attr.transform]="'rotate(' + a + ' 56 45)'"
+                  fill="#f18a70"
+                />
+              }
+              <circle cx="56" cy="45" r="13" fill="#ffdb53" />
+              <path d="m49 45 5 5 9-10" fill="none" stroke="#87432d" stroke-width="4" />
+            }
+            @case ('halfway') {
+              <circle cx="64" cy="37" r="14" fill="#ffa82a" />
+              <path d="M25 53q17-22 34-6l18 13H32z" fill="#9ac760" />
+              <path d="M34 62q23-20 52-15L72 65H38z" fill="#4b9467" />
+              <path d="M45 67q19-16 31-16-16 6-20 16" fill="#fff3ba" />
+            }
+            @case ('debt-free') {
+              <path
+                d="M40 27H28q1 19 17 19m27-19h12q-1 19-17 19M56 49v15"
+                fill="none"
+                stroke="#bc741e"
+                stroke-width="5"
+              />
+              <path d="M39 23h34q0 32-17 32T39 23" fill="#eda425" />
+              <path d="M56 27l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#fff8cf" />
+              <rect x="43" y="61" width="26" height="6" rx="3" fill="#528852" />
+            }
+          }
+        </svg>
+        <h3>{{ item.name }}</h3>
+        @if (item.reached) {
+          <strong>Reached</strong>
+          <small>{{ item.earnedOn | date: 'MMM d, y' }}</small>
+        } @else {
+          <strong>{{ item.name === view.nextMilestone ? 'Next milestone' : 'In progress' }}</strong>
+          <small>
+            @if (item.code === 'first-payment') {
+              First recorded payment
+            } @else if (view.total) {
+              {{ item.current }} of {{ item.target }} cleared
+            } @else {
+              Awaiting a debt
+            }
+          </small>
+        }
+      </article>
+    }
+  </div>
+  @if (fullBloom()) {
+    <p class="complete" role="status">
+      Your garden is in full bloom. Every tracked debt is confirmed cleared!
+    </p>
+  }
+</section>

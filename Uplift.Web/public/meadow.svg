@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" preserveAspectRatio="xMaxYMax slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#cce9df"/><stop offset=".68" stop-color="#fff4c7"/></linearGradient>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#b5d982"/><stop offset="1" stop-color="#91c170"/></linearGradient>
+<g id="bush"><path fill="#70ad6b" d="M0 0q-31-12-24-39 24-2 27 28-3-50 16-53 22 13-8 54 29-35 41-18 1 19-52 28"/></g>
+<g id="daisy"><g fill="white"><circle cy="-5" r="4"/><circle cx="5" r="4"/><circle cx="-5" r="4"/><circle cy="5" r="4"/></g><circle r="3.6" fill="#ffbb33"/></g>
+<path id="cloud" d="M0 22q3-15 25-12 21-35 47-4 19-7 27 7 17-2 21 9Z" fill="#fffef3"/>
+</defs>
+<rect width="1100" height="300" fill="url(#sky)"/>
+<circle cx="950" cy="67" r="55" fill="#fff6bb" opacity=".65"/><circle cx="950" cy="67" r="43" fill="#ffda72"/>
+<use href="#cloud" x="980" y="57"/><use href="#cloud" transform="translate(685 41) scale(.7)"/><use href="#cloud" transform="translate(491 85) scale(1.2)"/>
+<path fill="#b2d6a3" d="M0 181Q370 70 690 172T1100 92V300H0"/>
+<path fill="#98c69a" d="M520 240Q740 130 869 142T1100 114V300H520"/>
+<path fill="#cce490" d="M0 197Q241 126 547 202T1100 159V300H0"/>
+<path fill="url(#grass)" d="M0 266Q320 174 693 213T1100 201V300H0"/>
+<use href="#bush" transform="translate(1087 249) scale(1.7)"/>
+<use href="#bush" transform="translate(472 264) scale(-1 1)"/>
+<path fill="#7ab776" d="M760 300Q1000 245 1100 254V300Z"/>
+<path fill="#81b869" d="M170 300Q320 252 570 300Z"/>
+<use href="#daisy" x="1054" y="251"/><use href="#daisy" x="1080" y="273"/><use href="#daisy" x="938" y="287"/><use href="#daisy" x="489" y="265"/><use href="#daisy" x="600" y="282"/>
+<g fill="#fff7b6"><circle cx="709" cy="273" r="4"/><circle cx="726" cy="269" r="3"/><circle cx="1071" cy="225" r="5"/><circle cx="998" cy="283" r="3"/></g>
+<path d="M590 34q-38 5-27 23t24-7q-3-17-44 2" stroke="#498873" stroke-width="1.8" stroke-dasharray="3 5" fill="none"/>
+<g transform="translate(602 32) rotate(-23)"><ellipse cx="-4" cy="-8" rx="6" ry="8" fill="white"/><ellipse cx="5" cy="-8" rx="6" ry="8" fill="white"/><ellipse rx="12" ry="8" fill="#ffbe39"/><path d="M-5-7V7M2-8V8" stroke="#684536" stroke-width="4"/><circle cx="9" cy="-1" r="1.5"/></g>
+</svg>

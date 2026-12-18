@@ -16,7 +16,15 @@ public class Debt
 
     public int LoanTermMonths { get; set; }
 
+    public string InterestPeriod { get; set; } = "unknown";
+    public decimal? ConfirmedBalance { get; set; }
+    public DateOnly? BalanceAsOf { get; set; }
+    public DateOnly? FirstDueDate { get; set; }
+
+    // Legacy date with unspecified meaning.
     public DateOnly? DueDate { get; set; }
+
+    public int? PathPriority { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

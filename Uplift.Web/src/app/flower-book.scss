@@ -1,0 +1,88 @@
+h2 {
+  font: 650 23px var(--display);
+}
+.book {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  align-items: start;
+}
+button.bloomed,
+details {
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  border-radius: 20px;
+  background: white;
+  border: 1px solid #dee8d9;
+  text-align: center;
+}
+button.bloomed:hover,
+details[open] {
+  background: #fff9e8;
+  border-color: #eac779;
+}
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+app-flower-art {
+  width: 120px;
+  margin: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button.bloomed:hover app-flower-art,
+  summary:hover app-flower-art,
+  details[open] app-flower-art {
+    transform: perspective(500px) rotateY(-18deg) rotateX(8deg) scale(1.09);
+  }
+}
+strong,
+span,
+b {
+  display: block;
+}
+strong {
+  font: 650 21px var(--display);
+}
+span {
+  font-size: 14px;
+  margin: 7px auto;
+}
+b,
+a {
+  color: #356645;
+}
+b {
+  padding: 6px;
+}
+.opened,
+details[open] .closed {
+  display: none;
+}
+details[open] .opened {
+  display: block;
+}
+small {
+  display: block;
+  border-top: 1px solid #e3dbbc;
+  padding-top: 12px;
+  color: #465e50;
+}
+
+.stage {
+  width: fit-content;
+  border-radius: 1rem;
+  padding: 3px 12px;
+  color: #355e36;
+  background: #edf6df;
+  font-weight: 600;
+}
+.bloomed .stage {
+  background: #ffe6a3;
+  color: #67470c;
+}
